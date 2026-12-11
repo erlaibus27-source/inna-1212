@@ -107,7 +107,8 @@ body{min-height:100%; overflow-x:hidden}
   transition:opacity .55s ease, transform .7s ease, visibility .55s;
   overflow:hidden;
 }
-.cover.is-hidden{opacity:0; transform:scale(1.015); visibility:hidden; pointer-events:none}
+.cover.is-hidden{opacity:0; transform:scale(1.015)}
+.cover.is-gone{visibility:hidden; pointer-events:none}
 
 .cover-frame{
   position:relative; z-index:1;
@@ -791,6 +792,9 @@ body{min-height:100%; overflow-x:hidden}
     opened = true;
     startMusic();
     cover.classList.add("is-hidden");
+    /* обложка остаётся перехватчиком тапов, пока тает: иначе второй тап
+       того же касания попадает по кнопкам под ней */
+    setTimeout(function () { cover.classList.add("is-gone"); }, 700);
     card.classList.add("is-in");
     card.setAttribute("aria-hidden", "false");
     soundBtn.classList.add("is-on");
