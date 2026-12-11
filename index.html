@@ -571,7 +571,6 @@ body{min-height:100%; overflow-x:hidden}
   "use strict";
 
   var PHONE = "+79258399272";
-  var PHONE_TEXT = "+7 925 839-92-72";
   var MSG = {
     yes: "Инна, привет! Я приду 12.12 в 16:00 🎉",
     no: "Инна, привет! К сожалению, не смогу 12.12 😔"
@@ -654,15 +653,6 @@ body{min-height:100%; overflow-x:hidden}
       });
     });
   });
-
-  var copyBtn = document.querySelector("[data-copy-phone]");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", function () {
-      copyText(PHONE_TEXT).then(function (ok) {
-        toast(ok ? "Номер скопирован: " + PHONE_TEXT : "Номер: " + PHONE_TEXT, 4000);
-      });
-    });
-  }
 
   /* ---------- музыка: «Happy Birthday» музыкальной шкатулкой ---------- */
   var AudioCtx = window.AudioContext || window.webkitAudioContext;
